@@ -25,12 +25,29 @@ type ShopData = {
   seoDesc?: string;
 };
 
+type ShopQueryResult = {
+  pageBy?: {
+    headlessPageFields?: {
+      header?: string;
+      body1?: string;
+    };
+    seo?: {
+      title?: string;
+      metaDesc?: string;
+    };
+  };
+};
+
 const SHOP_REVALIDATE_SECONDS = Number(
   process.env.WP_SHOP_REVALIDATE_SECONDS ?? "300"
 );
 
 async function getShopData(): Promise<ShopData> {
-  const data = await getWPData(SHOP_QUERY, {}, { revalidateSeconds: SHOP_REVALIDATE_SECONDS });
+  const data = await getWPData<ShopQueryResult>(
+    SHOP_QUERY,
+    {},
+    { revalidateSeconds: SHOP_REVALIDATE_SECONDS }
+  );
   const fields = data?.pageBy?.headlessPageFields;
   const seo = data?.pageBy?.seo;
 
