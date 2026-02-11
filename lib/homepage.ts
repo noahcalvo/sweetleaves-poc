@@ -44,8 +44,29 @@ const HOME_REVALIDATE_SECONDS = Number(
   process.env.WP_HOME_REVALIDATE_SECONDS ?? "300"
 );
 
+type HomeQueryResult = {
+  pageBy?: {
+    headlessPageFields?: {
+      header?: string;
+      subheader1?: string;
+      body1?: string;
+      subheader2?: string;
+      body2?: string;
+      showcarousel?: boolean;
+    };
+    seo?: {
+      title?: string;
+      metaDesc?: string;
+    };
+  };
+};
+
 export async function getHomePage(): Promise<HomeData> {
-  const data = await getWPData(HOMEPAGE_QUERY, {}, { revalidateSeconds: HOME_REVALIDATE_SECONDS });
+  const data = await getWPData<HomeQueryResult>(
+    HOMEPAGE_QUERY,
+    {},
+    { revalidateSeconds: HOME_REVALIDATE_SECONDS }
+  );
   const fields = data?.pageBy?.headlessPageFields ?? {};
   const seo = data?.pageBy?.seo ?? {};
 
